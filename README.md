@@ -1,6 +1,6 @@
 # GitHub Readme Streak Stats
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/muhammad-fiaz/github-readme-streak-stats)
+[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/muhammad-fiaz/github-readme-streak-stats)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Test](https://github.com/muhammad-fiaz/github-readme-streak-stats/actions/workflows/test.yml/badge.svg)](https://github.com/muhammad-fiaz/github-readme-streak-stats/actions/workflows/test.yml)
 
@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Generate Streak Stats (Dark)
-        uses: muhammad-fiaz/github-readme-streak-stats@v1.0.0
+        uses: muhammad-fiaz/github-readme-streak-stats@v1.0.1
         with:
           USERNAME: ${{ secrets.USER_NAME }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -55,7 +55,7 @@ jobs:
           OUTPUT_PATH: github-streak-stats-dark.svg
 
       - name: Generate Streak Stats (Light)
-        uses: muhammad-fiaz/github-readme-streak-stats@v1.0.0
+        uses: muhammad-fiaz/github-readme-streak-stats@v1.0.1
         with:
           USERNAME: ${{ secrets.USER_NAME }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -107,19 +107,20 @@ A demo workflow is available in [workflow-demo.yml](workflow-demo.yml) that show
 
 ## Inputs
 
-| Input           | Description                             | Required | Default             |
-| --------------- | --------------------------------------- | -------- | ------------------- |
-| `USERNAME`      | Your GitHub username                    | **Yes**  | N/A                 |
-| `GITHUB_TOKEN`  | Your GitHub token (PAT or GITHUB_TOKEN) | **Yes**  | N/A                 |
-| `THEME`         | Theme name (e.g., `default`, `dracula`) | No       | `default`           |
-| `OUTPUT_PATH`   | Path to save the SVG file               | No       | `github-streak.svg` |
-| `ANIMATED`      | Enable animations (`true` or `false`)   | No       | `true`              |
-| `LOCALE`        | Locale code (e.g., `en`, `ja`)          | No       | `en`                |
-| `DATE_FORMAT`   | Date format string                      | No       | `M j[, Y]`          |
-| `HIDE_BORDER`   | Hide the border (`true` or `false`)     | No       | `false`             |
-| `BORDER_RADIUS` | Corner radius                           | No       | `4.5`               |
-| `CARD_WIDTH`    | Card width                              | No       | `495`               |
-| `CARD_HEIGHT`   | Card height                             | No       | `195`               |
+| Input           | Description                                          | Required | Default             |
+| --------------- | ---------------------------------------------------- | -------- | ------------------- |
+| `USERNAME`      | Your GitHub username                                 | **Yes**  | N/A                 |
+| `GITHUB_TOKEN`  | Your GitHub token (PAT or GITHUB_TOKEN)              | **Yes**  | N/A                 |
+| `THEME`         | Theme name (e.g., `default`, `dracula`)              | No       | `default`           |
+| `OUTPUT_PATH`   | Path to save the SVG file                            | No       | `github-streak.svg` |
+| `ANIMATED`      | Enable animations (`true` or `false`)                | No       | `true`              |
+| `WEEK_STREAK`   | Count streak in weeks not days (`true` or `false`)   | No       | `false`             |
+| `LOCALE`        | Locale code (e.g., `en`, `ja`)                       | No       | `en`                |
+| `DATE_FORMAT`   | Date format string                                   | No       | `M j[, Y]`          |
+| `HIDE_BORDER`   | Hide the border (`true` or `false`)                  | No       | `false`             |
+| `BORDER_RADIUS` | Corner radius                                        | No       | `4.5`               |
+| `CARD_WIDTH`    | Card width                                           | No       | `495`               |
+| `CARD_HEIGHT`   | Card height                                          | No       | `195`               |
 
 ### Custom Color Overrides
 

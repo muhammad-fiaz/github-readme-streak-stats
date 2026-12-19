@@ -38,8 +38,6 @@ export interface StreakCardData {
   longestStreakEndDate?: string;
   /** First contribution date */
   firstContributionDate: string;
-  /** Week streak (for week streak mode) */
-  weekStreak?: number;
   /** Longest week streak */
   longestWeekStreak?: number;
 }
@@ -127,6 +125,7 @@ export function generateProfileCard(
     theme = "default",
     hideBorder = false,
     animate = true,
+    weekStreak = false,
     width = 495,
     height = 195,
     borderRadius = 4.5,
@@ -171,6 +170,7 @@ export function generateProfileCard(
     locale,
     numberFormat,
     animate,
+    weekStreak,
     strokeType,
   });
 
@@ -183,6 +183,7 @@ interface ContentOptions {
   locale: string;
   numberFormat: "short" | "full";
   animate: boolean;
+  weekStreak: boolean;
   strokeType: "round" | "butt";
 }
 
@@ -196,7 +197,7 @@ function generateStreakContent(
 ): string {
   const { colors, dimensions } = ctx;
   const { width, height } = dimensions;
-  const { dateFormat, locale, numberFormat, animate, strokeType } = options;
+  const { dateFormat, locale, numberFormat, animate, strokeType, weekStreak } = options;
 
   // Get translations
   const translations = getTranslations(locale);
@@ -335,8 +336,10 @@ function generateStreakContent(
   );
 
   // "Current Streak" label below ring
+  const streakLabel = weekStreak ? translations["Week Streak"] : translations["Current Streak"];
+
   lines.push(
-    renderText(translations["Current Streak"], centerX, centerLabelY, {
+    renderText(streakLabel, centerX, centerLabelY, {
       fill: colors.currStreakLabel,
       fontSize: 14,
       fontWeight: 400,
@@ -379,8 +382,10 @@ function generateStreakContent(
   );
 
   // Label below number
+  const longestLabel = weekStreak ? translations["Longest Week Streak"] : translations["Longest Streak"];
+
   lines.push(
-    renderText(translations["Longest Streak"], rightX, sideLabelY, {
+    renderText(longestLabel, rightX, sideLabelY, {
       fill: colors.sideLabels,
       fontSize: 14,
       fontWeight: 400,
